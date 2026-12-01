@@ -1,5 +1,5 @@
 /**
- * HotCol Waiter GraphQL API — waiter-facing auth + ordering only.
+ * HostPilot Waiter GraphQL API — waiter-facing auth + ordering only.
  * Shares Cafe_DB with hotcol-user (do not db push from here in production).
  */
 import "dotenv/config";
@@ -84,7 +84,7 @@ async function resolveTenantForWaiter(waiter) {
 
   if (!account) {
     throw new Error(
-      "Property account not found for this waiter. Ask admin to check HotCol setup.",
+      "Property account not found for this waiter. Ask admin to check HostPilot setup.",
     );
   }
 
@@ -852,7 +852,7 @@ app.get("/health", (_req, res) => res.json({ ok: true, service: "hotcol-waiter" 
 
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
-    console.log(`HotCol Waiter GraphQL on http://localhost:${PORT}/graphql`);
+    console.log(`HostPilot Waiter GraphQL on http://localhost:${PORT}/graphql`);
   });
 }
 
